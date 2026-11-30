@@ -17,12 +17,15 @@ on:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      packages: write
     uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy.yml@main
     with:
       service_name: demo-fe-web
       artifact: rebuild
       runner_label: tlh-fe-runner
-      version: ${{ inputs.version }}
+      version: ${{ github.event.inputs.version || '' }}
       dev_build_args: |
         APP_ENV=dev
         API_URL=https://api-dev.telehealth-lab.local
